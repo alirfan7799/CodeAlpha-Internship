@@ -1,0 +1,10 @@
+# Core ML — runs the NLLB-200 translation model
+torch>=2.1
+transformers>=4.38
+sentencepiece>=0.1.99
+
+# Evaluation — measures translation quality with BLEU
+sacrebleu>=2.4
+
+# UI
+streamlit>=1.32
