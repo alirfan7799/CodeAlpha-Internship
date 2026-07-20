@@ -1,0 +1,31 @@
+data:
+  corpus_composer: bach
+  min_pieces: 80
+  min_token_freq: 5
+  processed_dir: data/processed
+  raw_midi_dir: data/raw
+  sequence_length: 32
+  target_key: C
+  train_split: 0.9
+generate:
+  default_length: 200
+  output_dir: outputs/generated_samples
+  soundfont_path: /usr/share/sounds/sf2/FluidR3_GM.sf2
+  temperature: 0.95
+  top_k: 15
+model:
+  dropout: 0.3
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 2
+train:
+  batch_size: 16
+  checkpoint_dir: outputs/checkpoints
+  early_stop_patience: 10
+  epochs: 2
+  grad_clip: 1.0
+  learning_rate: 0.002
+  log_every: 20
+  lr_patience: 4
+  seed: 42
+  weight_decay: 0.0001

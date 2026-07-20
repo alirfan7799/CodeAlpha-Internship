@@ -1,0 +1,41 @@
+# =============================================================================
+# Configuration for the AI Music Composer
+# Every tunable knob lives here - nothing is hardcoded inside the source files.
+# =============================================================================
+
+data:
+  corpus_composer: "bach"          # music21 built-in corpus composer to pull from
+  target_key: "C"                  # every piece is transposed here (major) / A (minor)
+                                    # -> keeps the vocabulary small & consistent
+  min_pieces: 80                   # lower bound sanity check after filtering
+  sequence_length: 32              # length (in events) of each training window
+  raw_midi_dir: "data/raw"
+  processed_dir: "data/processed"
+  train_split: 0.9                 # split is done by PIECE, not by window (no leakage)
+  min_token_freq: 5                 # tokens rarer than this collapse into <RARE>_<duration>
+                                    # (fixes the long-tailed-chord-voicing sparsity problem)
+
+model:
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 2
+  dropout: 0.3
+
+train:
+  batch_size: 64
+  epochs: 60
+  learning_rate: 0.002
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  lr_patience: 4                   # ReduceLROnPlateau patience
+  early_stop_patience: 10
+  seed: 42
+  checkpoint_dir: "outputs/checkpoints"
+  log_every: 20
+
+generate:
+  default_length: 200              # number of events to generate
+  temperature: 0.95
+  top_k: 15
+  output_dir: "outputs/generated_samples"
+  soundfont_path: "/usr/share/sounds/sf2/FluidR3_GM.sf2"
